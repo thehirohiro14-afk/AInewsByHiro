@@ -1,0 +1,23 @@
+name: 記事のチェック
+
+# プルリクエストで、記事が正しくビルドできるかを確認する
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: ビルドとテスト
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 記事を HTML に変換する
+        run: node scripts/build.mjs
+
+      - name: 変換処理のテスト
+        run: node --test "test/*.test.mjs"

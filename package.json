@@ -1,0 +1,17 @@
+{
+  "name": "ai-news-by-hiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "部署内向けに AI 活用の小技と最新ニュースを共有する静的サイト",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "start": "npm run build && npm run serve",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "npm run build && npm test"
+  }
+}
